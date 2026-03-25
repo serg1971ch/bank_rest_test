@@ -1,0 +1,52 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /app
+
+app:
+  jwt:
+    secret: "123456789"
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    password: 1234
+    username: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    database: POSTGRESQL
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+
+  liquibase:
+    change-log: classpath:/migration/changelog-master.yml
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost
+          jwk-set-uri: http://localhost/.well-known/jwks.json
+
+  docker:
+    compose:
+      file: classpath:docker-compose.yml
+
+
+jwt:
+  public-key: |
+    -----BEGIN PUBLIC KEY-----
+    MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw...
+    -----END PUBLIC KEY-----
+
+
+level:
+   ROOT: INFO
+   org.hibernate.SQL: DEBUG
+   org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+security:
+  basic:
+    enabled: false
