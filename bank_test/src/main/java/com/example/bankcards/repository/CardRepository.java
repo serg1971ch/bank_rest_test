@@ -13,7 +13,7 @@ import java.util.Optional;
 public interface CardRepository extends JpaRepository<Card, Long> {
     List<Card> findByOwner_IdAndStatus(Long ownerId, Card.Status status);
 
-    Optional<Card> findByIdAndOwner_Id(Long cardId, Long ownerId);
+    Optional<Card> findByIdAndOwner_Id(Long cardId, Optional<Long> ownerId);
 
-    Page<Card> findByOwner_Id(Long userId, Pageable pageable);
+    Page<Card> findByOwner_Id(Optional<Long> userId, Pageable pageable);
 }

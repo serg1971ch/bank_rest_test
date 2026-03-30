@@ -1,20 +1,37 @@
-spring:
-  liquibase:
-    change-log: classpath:/liquibase/changelog-master-test.yml
-  #    enabled: false
-  datasource:
-        driverClassName: org.postgresql.Driver
-        url: jdbc:postgresql://localhost:5432/testdb
-        username: usr
-        password: pwd
-  # в корне проект файл бд db.mv.db
+server:
+  port: 8080
+  servlet:
+    context-path: /app
 
-  jpa:
-    database: POSTGRESQL
-    show-sql: true
-    hibernate:
-        ddl-auto:
-          create-drop
+spring:
+  datasource:
+    url: jdbc:h2:mem:appdb;MODE=PostgreSQL
+    driver-class-name: org.h2.Driver
   h2:
     console:
       enabled: true
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+    hibernate:
+      ddl-auto: create-drop  # Для тестов удобно создавать/удалять схемы
+    properties:
+      hibernate.format_sql: true
+  profiles:
+    active: test
+  security:
+    user:
+      name: sa
+      password: ''
+
+logging:
+  level:
+    org.springframework.jdbc.core.JdbcTemplate: TRACE
+    org.springframework.security: DEBUG
+    com.example: DEBUG
+    org.springframework.test: DEBUG
+
+#secure:
+#  jwt:
+#    secret-key: "j6xfy9xQ0i49VThJUHbWQZNlBeJiuZPJfYmvR3lqmO9SLY5P20XrOZmwNwtOvQt8"
+#    token-validity: 3600000

@@ -1,29 +1,38 @@
 # Getting Started
 
-### Reference Documentation
-For further reference, please consider the following sections:
+### Задача проекта - прохождение теста и выявления "белых" пятен
+что выявилось в ходе работы:
 
-* [Official Gradle documentation](https://docs.gradle.org)
-* [Spring Boot Gradle Plugin Reference Guide](https://docs.spring.io/spring-boot/3.5.12/gradle-plugin)
-* [Create an OCI image](https://docs.spring.io/spring-boot/3.5.12/gradle-plugin/packaging-oci-image.html)
-* [Spring Web](https://docs.spring.io/spring-boot/3.5.12/reference/web/servlet.html)
-* [Spring Security](https://docs.spring.io/spring-boot/3.5.12/reference/web/spring-security.html)
-* [Spring Data JPA](https://docs.spring.io/spring-boot/3.5.12/reference/data/sql.html#data.sql.jpa-and-spring-data)
-* [Liquibase Migration](https://docs.spring.io/spring-boot/3.5.12/how-to/data-initialization.html#howto.data-initialization.migration-tool.liquibase)
+* Spring Secure - jwt
+* Валидация - не закончена.
+* Слабое понимание моков и mvc
+* Docker
+* Swagger, что это вообще такое и с чем его едят
+* Документирование проекта
+* До сих пор нет понимания почему все спрашивают СI/DI, а я его так и не знаю
 
-### Guides
-The following guides illustrate how to use some features concretely:
+### Что нужно доделать, если вернуться для доработки
+Это задание обязательно нужно закончить как домашку по безопасности Otus 28.08.24 - по гиту(не удаляю до сих пор, принципиально):
 
-* [Building a RESTful Web Service](https://spring.io/guides/gs/rest-service/)
-* [Serving Web Content with Spring MVC](https://spring.io/guides/gs/serving-web-content/)
-* [Building REST services with Spring](https://spring.io/guides/tutorials/rest/)
-* [Securing a Web Application](https://spring.io/guides/gs/securing-web/)
-* [Spring Boot and OAuth2](https://spring.io/guides/tutorials/spring-boot-oauth2/)
-* [Authenticating a User with LDAP](https://spring.io/guides/gs/authenticating-ldap/)
-* [Accessing Data with JPA](https://spring.io/guides/gs/accessing-data-jpa/)
+* Валидация
+* Довести до конца все тесты, добавить интегральные, желательно включить тест-контейнер
+* Валидация, еще раз посмотреть урок по REST по данному курсу и повторить с душой и расстановкой, никуда не торопясь
+* Свагер - запусть приложение и разобраться с этим не понятным пока для меня инструментом, почему его спрашивают?
+* Прикрутить Thymeleaf и посмотреть как это работает, хотя бы в виде АТМ, который я когда-то так и не сделал, 10 лет назад
+* Докер - запустить свой имедж и уже посмотреть все приложение в вебе
+* Задание классное - никогда не жалей ни времени, ни сил для таких вещей - увлекательно, интересно и очень познавательно, чем выполнять рутиные и нкикому не нужные домашки
+* Я уверен такие упражнения - это определенно большая ступенька к следующему испытанию при отклике на hh.ru:)
 
 ### Additional Links
 These additional references should also help you:
 
 * [Gradle Build Scans – insights for your project's build](https://scans.gradle.com#gradle)
+
+### Docker Compose support
+This project contains a Docker Compose file named `compose.yaml`.
+In this file, the following services have been defined:
+
+* postgres: [`postgres:latest`](https://hub.docker.com/_/postgres)
+
+Please review the tags of the used images and set them to the same as you're running in production.
 

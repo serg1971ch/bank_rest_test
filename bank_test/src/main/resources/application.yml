@@ -3,10 +3,6 @@ server:
   servlet:
     context-path: /app
 
-app:
-  jwt:
-    secret: "123456789"
-
 spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/postgres
@@ -23,30 +19,27 @@ spring:
   liquibase:
     change-log: classpath:/migration/changelog-master.yml
 
-  security:
-    oauth2:
-      resourceserver:
-        jwt:
-          issuer-uri: http://localhost
-          jwk-set-uri: http://localhost/.well-known/jwks.json
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.security.oauth2.resource.servlet.OAuth2ResourceServerAutoConfiguration
+
 
   docker:
     compose:
-      file: classpath:docker-compose.yml
+      file:
+        - classpath:docker-compose.yaml
 
 
-jwt:
-  public-key: |
-    -----BEGIN PUBLIC KEY-----
-    MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw...
-    -----END PUBLIC KEY-----
+secure:
+  jwt:
+    secret-key: "j6xfy9xQ0i49VThJUHbWQZNlBeJiuZPJfYmvR3lqmO9SLY5P20XrOZmwNwtOvQt8"
+    token-validity: 3600000
 
 
-level:
-   ROOT: INFO
-   org.hibernate.SQL: DEBUG
-   org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+logging:
+  level:
+    root: INFO
+    org.springframework.web: INFO
+    org.springframework.security: INFO
 
-security:
-  basic:
-    enabled: false
+

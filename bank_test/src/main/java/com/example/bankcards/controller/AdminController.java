@@ -1,8 +1,8 @@
 package com.example.bankcards.controller;
 
 import com.example.bankcards.config.SecurityConfig;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import com.example.bankcards.dto.CreateCardRequest;
+import com.example.bankcards.dto.CreateUserRequest;
 import com.example.bankcards.entity.Card;
 import com.example.bankcards.entity.Role;
 import com.example.bankcards.entity.User;
@@ -10,11 +10,11 @@ import com.example.bankcards.exception.InvalidCardException;
 import com.example.bankcards.exception.UserNotFoundException;
 import com.example.bankcards.security.JwtUtil;
 import com.example.bankcards.service.AdminService;
-import com.example.bankcards.dto.CreateCardRequest;
-import com.example.bankcards.dto.CreateUserRequest;
 import com.example.bankcards.util.ErrorResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -22,7 +22,6 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -39,6 +38,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.net.URI;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/admin")
@@ -48,15 +48,20 @@ public class AdminController {
     private final AdminService adminService;
     private final JwtUtil jwtUtils;
     private static final Logger log = LoggerFactory.getLogger(SecurityConfig.class);
-    @PostMapping
+
+    @PostMapping("/cards")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<?>  createCard(
+    public ResponseEntity<?> createCard(
             @Valid @RequestBody CreateCardRequest request,
             @RequestHeader("Authorization") String authorization) {
 
         try {
             // Извлекаем userId из токена
-            Long userId = jwtUtils.extractUserId(authorization);
+            Optional<Long> userIdOptional = jwtUtils.extractUserId(authorization);
+
+            // Преобразуем Optional<Long> в Long или выбрасываем исключение
+            Long userId = userIdOptional
+                    .orElseThrow(() -> new UserNotFoundException("ID пользователя не найден в токене"));
 
             Card card = adminService.createCard(userId, request);
 

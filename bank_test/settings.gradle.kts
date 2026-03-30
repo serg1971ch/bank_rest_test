@@ -1,1 +1,1 @@
-rootProject.name = "bank_test"
+rootProject.name = "bankcards"

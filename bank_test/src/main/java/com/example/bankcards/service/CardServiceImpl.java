@@ -20,6 +20,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
+import java.util.Optional;
 
 @Service
 public class CardServiceImpl implements CardService {
@@ -30,13 +31,13 @@ public class CardServiceImpl implements CardService {
     private TransferRepository transferRepository;
 
     @Autowired
-    private UserRepository userRepository;
+    private UserService userService;
 
     public Page<Card> getUserCards(Long userId, Pageable pageable) {
-        return cardRepository.findByOwner_Id(userId, pageable);
+        return cardRepository.findByOwner_Id(Optional.ofNullable(userId), pageable);
     }
 
-    public void blockCard(Long cardId, Long userId) {
+    public void blockCard(Long cardId, Optional<Long> userId) {
         Card card = cardRepository.findByIdAndOwner_Id(cardId, userId)
                 .orElseThrow(() -> new RuntimeException("Карта не найдена"));
 
@@ -49,7 +50,7 @@ public class CardServiceImpl implements CardService {
     }
 
     @Transactional
-    public TransferDto makeTransfer(Long fromCardId, Long toCardId, Double amount, Long userId) {
+    public TransferDto makeTransfer(Long fromCardId, Long toCardId, Double amount, Optional<Long> userId) {
         // Валидация параметров
         if (fromCardId.equals(toCardId)) {
             throw new BadRequestException("Нельзя переводить деньги на ту же карту");
@@ -98,14 +99,14 @@ public class CardServiceImpl implements CardService {
     }
 
 
-    public Double getCardBalance(Long cardId, Long userId) {
+    public Double getCardBalance(Long cardId, Optional<Long> userId) {
         Card card = cardRepository.findByIdAndOwner_Id(cardId, userId)
                 .orElseThrow(() -> new RuntimeException("Карта не найдена"));
         return card.getBalance();
     }
 
     @Override
-    public Page<CardDto> getUserCardsDto(Long userId, Pageable pageable) {
+    public Page<CardDto> getUserCardsDto(Optional<Long> userId, Pageable pageable) {
         Page<Card> cards = cardRepository.findByOwner_Id(userId, pageable);
         return cards.map(card -> {
             CardDto dto = new CardDto();

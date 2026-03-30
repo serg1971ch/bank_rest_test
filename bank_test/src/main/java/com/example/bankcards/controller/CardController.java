@@ -3,7 +3,6 @@ package com.example.bankcards.controller;
 import com.example.bankcards.dto.CardDto;
 import com.example.bankcards.dto.TransferDto;
 import com.example.bankcards.dto.TransferRequest;
-import com.example.bankcards.dto.TransferResponse;
 import com.example.bankcards.exception.BadRequestException;
 import com.example.bankcards.security.JwtUtil;
 import com.example.bankcards.service.CardService;
@@ -12,7 +11,15 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/cards")
@@ -27,7 +34,7 @@ public class CardController {
             @PageableDefault(page = 0, size = 10) Pageable pageable,
             @RequestHeader("Authorization") String authorization
     ) {
-        Long userId = jwtUtils.extractUserId(authorization);
+        Optional<Long> userId = jwtUtils.extractUserId(authorization);
         return cardService.getUserCardsDto(userId, pageable);
     }
 
@@ -36,7 +43,7 @@ public class CardController {
             @PathVariable Long cardId,
             @RequestHeader("Authorization") String authorization
     ) {
-        Long userId = jwtUtils.extractUserId(authorization);
+        Optional<Long> userId = jwtUtils.extractUserId(authorization);
         cardService.blockCard(cardId, userId);
         return ResponseEntity.noContent().build();
     }
@@ -46,7 +53,7 @@ public class CardController {
             @PathVariable Long cardId,
             @RequestHeader("Authorization") String authorization
     ) {
-        Long userId = jwtUtils.extractUserId(authorization);
+        Optional<Long> userId = jwtUtils.extractUserId(authorization);
         Double balance = cardService.getCardBalance(cardId, userId);
         return ResponseEntity.ok(balance);
     }
@@ -57,7 +64,7 @@ public class CardController {
             @RequestHeader("Authorization") String authorization
     ) {
         // Извлекаем ID пользователя из токена
-        Long userId = jwtUtils.extractUserId(authorization);
+        Optional<Long> userId = jwtUtils.extractUserId(authorization);
 
         // Валидируем данные запроса
         if (request.getFromCardId().equals(request.getToCardId())) {

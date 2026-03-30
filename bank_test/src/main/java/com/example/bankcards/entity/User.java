@@ -13,12 +13,12 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
-import org.springframework.security.core.GrantedAuthority;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 @Entity
 @Table(name = "users")
 @AllArgsConstructor
@@ -50,14 +50,10 @@ public class User {
         return id;
     }
 
-    @NotBlank
-    @Size(min = 2, max = 50)
     public void setUsername(String username) {
         this.username = username;
     }
 
-    @NotBlank
-    @Size(min = 2, max = 50)
     public String getUsername() {
         return username;
     }
@@ -70,14 +66,10 @@ public class User {
         this.cards = cards;
     }
 
-    @NotBlank
-    @Size(min = 6)
     public void setPassword(String password) {
         this.password = password;
     }
 
-    @NotBlank
-    @Size(min = 6)
     public String getPassword() {
         return password;
     }
